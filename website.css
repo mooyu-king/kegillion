@@ -113,3 +113,31 @@ aside{display:flex;flex-direction:column}.sidebar-note{margin-top:auto;flex-shri
 @media(max-width:620px){
   .medical-controls,.medical-selects {grid-auto-flow:row}
 }
+
+/* Australia Campus Quiz */
+.australia-page h1 {margin:.3em 0; font-size:clamp(1.9rem,4vw,3rem); color:#24453e}
+.australia-page :is(.au-intro,.au-guide p,.au-guide figcaption,.au-compare p,.euro-faq p) {
+  text-align:justify;text-align-last:start;hyphens:auto;overflow-wrap:anywhere;max-width:none
+}
+.au-intro {margin:0 0 .75rem}
+.au-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.au-options label,.au-options summary,.au-jumps a {
+  min-height:44px;display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border:1px solid #c7d3bc;
+  border-radius:8px;background:#f1f4e9;font-size:.9rem
+}
+.au-options label:has(input:checked) {background:#dce9d9;border-color:#486c58}
+.au-jumps {display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.au-compare {background:#e8efdf;border-radius:12px;padding:clamp(1rem,3vw,1.5rem);margin:1rem 0}
+.au-compare summary {cursor:pointer;font-weight:700}
+.au-compare details p {margin:.65rem}
+.au-guide section {padding:1rem 0;border-bottom:1px solid #d7dfce}
+.au-guide figure {margin:.7rem 0}
+.au-guide figure img {display:block;width:100%;height:auto;max-height:none;border-radius:10px}
+.australia-page [id] {scroll-margin-top:108px}
+[data-region="australia"] .collection-copy p,[data-saved-card="australia"] .collection-copy p {text-align:justify;text-align-last:start}
+@media(max-width:530px){
+ .au-compare .au-options {grid-template-columns:1fr}
+}
+
+.au-fullscreen{min-height:44px;border:1px solid #c2cfbd;border-radius:8px;background:#fffaf0;color:#203e39;font:inherit;cursor:pointer}
+.au-notice:empty{display:none}
