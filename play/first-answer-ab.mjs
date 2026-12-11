@@ -67,10 +67,10 @@ export function createFirstAnswerExperiment(page, {
   }
 
   function show(run) {
-    if (run.settings.session !== 'daily' || run.replay || run.index !== 0
+    if (run.settings.session !== 'daily' || run.index !== 0
         || run.phase !== 'question' || run.deadline <= Date.now()) return null;
     if (preview) return preview;
-    if (!enabled) return null;
+    if (!enabled || run.replay) return null;
     let record = read();
     if (!record) {
       try {
@@ -91,5 +91,5 @@ export function createFirstAnswerExperiment(page, {
     if (write({ ...current, flags: current.flags | step })) void flush();
   }
 
-  return { show, record, flush };
+  return { preview, show, record, flush };
 }
