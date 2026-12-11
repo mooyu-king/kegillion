@@ -10,6 +10,8 @@ README*
 **/*.md
 wrangler.jsonc
 .assetsignore
+_worker
+_worker/**
 .gitignore
 .gitattributes
 package*.json

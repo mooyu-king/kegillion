@@ -1,1 +1,19 @@
-{"name":"kegillion-games","compatibility_date":"2026-10-01","assets":{"directory":".","html_handling":"force-trailing-slash","not_found_handling":"404-page"}}
+{
+  "name": "kegillion",
+  "main": "_worker/first-answer-ab.mjs",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/ab/first-answer"],
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "FIRST_ANSWER_AB",
+      "database_name": "kegillion-first-answer-ab",
+      "database_id": "b7e3d4e3-e7b1-42c0-893e-b855d186c4f2"
+    }
+  ]
+}
