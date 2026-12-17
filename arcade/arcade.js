@@ -15,6 +15,20 @@
  }else if(!select('.arc-extra')){
  const more=el('details','arc-extra','<summary>Play More ▾</summary><nav>'+links+'</nav>');bar.after(more)
  }
+ const mobile=bar.querySelector('details.mobile nav')
+ if(mobile)for(const g of data){
+  if(mobile.querySelector('a[href="'+g.path+'"]'))continue
+  const model=mobile.querySelector('a[href="/fortillion/"]')
+  const link=model?model.cloneNode(true):document.createElement('a')
+  link.removeAttribute('aria-current')
+  link.title=g.title
+  link.setAttribute('aria-label',g.title)
+  link.href=g.path
+  const title=link.querySelector('span')||link
+  title.textContent=g.title
+  if(model)model.after(link)
+  else mobile.append(link)
+ }
  if(!select('.arc-cards')){
  const card=el('section','arc-cards','<h2>Play More</h2><div>'+cards+'</div>');select('main').append(card)
  }
