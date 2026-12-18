@@ -1,5 +1,5 @@
 (()=>{
- const data=[{"title":"Doomsday Quiz","path":"/doomsday-quiz/","cover":"/arcade/doomsday-quiz/doomsdayquiz-flight.webp","source":"https://doomsdayquiz.games","hook":"Run a seven-question team challenge","drill":[["team","Two players disagree about an actor. Who enters the answer?","The designated typist","Both players","0","One submission locks the answer. Agree before typing."],["score","Four hits and three passes. What is the final score?","Seven","Four","1","Only a correct entry earns a point."]]}],host=location.hostname,home=()=>location.pathname==='/',select=s=>document.querySelector(s)
+ const data=[{"title":"Gym Krillion","path":"/gym-krillion/","cover":"/arcade/gym-krillion/gymkrillion-cat.webp","source":"https://gymkrillion.online","entry":"/play/","hook":"Play six clues with a study partner","drill":[["team","Who controls the final entry?","One designated typist","Both players together","0","One entry avoids two competing edits."],["review","What helps a classmate learn after a miss?","The total alone","A reason for the mismatch","1","Explaining the category makes the next clue easier."]]},{"title":"Liftillion","path":"/liftillion/","cover":"/arcade/liftillion/gymkrillion-panda.webp","source":"https://gymkrillion.online","entry":"/play-lift/","hook":"Test two teams on lifting terms","drill":[["relay","Who should read the exact prompt aloud?","The current reader","Everyone at once","0","One clear reading preserves every restriction."],["tie","Both teams made four correct guesses. Which detail separates their totals?","Typing order","Answer bonuses","1","Different accepted terms can earn different bonuses."]]},{"title":"Doomsday Quiz","path":"/doomsday-quiz/","cover":"/arcade/doomsday-quiz/doomsdayquiz-flight.webp","source":"https://doomsdayquiz.games","entry":"/play/","hook":"Run a seven-question team challenge","drill":[["team","Two players disagree about an actor. Who enters the answer?","The designated typist","Both players","0","One submission locks the answer. Agree before typing."],["score","Four hits and three passes. What is the final score?","Seven","Four","1","Only a correct entry earns a point."]]}],host=location.hostname,home=()=>location.pathname==='/',select=s=>document.querySelector(s)
  const el=(tag,c,html)=>{const x=document.createElement(tag);x.className=c;x.innerHTML=html;return x}
  const links=data.map(g=>'<a href="'+g.path+'">'+g.title+'</a>').join('')
  const cards=data.map(g=>'<a href="'+g.path+'"><img loading="lazy" width="160" height="90" alt="'+g.title+' game cover" src="'+g.cover+'"><span><b>'+g.title+'</b><small>'+g.hook+'</small></span><span aria-hidden="true">↗</span></a>').join('')
@@ -67,10 +67,11 @@
  open.onclick=()=>{
  stop();frame?.remove();delete player.dataset.ready
  frame=document.createElement('iframe');frame.title=current.title;frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin'
- frame.src=current.source+'/play/';box.classList.add('arc-running');open.hidden=true;back.hidden=false;box.append(frame);msg.textContent='Opening game…';box.scrollIntoView({block:'center',behavior:'instant'})
+ frame.src=current.source+(open.dataset.entry||current.entry||'/play/');delete open.dataset.entry;box.classList.add('arc-running');open.hidden=true;back.hidden=false;box.append(frame);msg.textContent='Opening game…';box.scrollIntoView({block:'center',behavior:'instant'})
  timer=setInterval(()=>frame?.contentWindow?.postMessage('check-game',current.source),350)
  deadline=setTimeout(()=>{reset();msg.textContent='The game did not respond. Try again or open the official site.';open.querySelector('span').textContent='Try again'},22000)
  }
+ const daily=select('#arc-daily');if(daily)daily.onclick=()=>{open.dataset.entry='/play-daily/';open.click()}
  back.onclick=reset
  zoom.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}
  if(player.classList.contains('arc-full'))player.classList.remove('arc-full')
